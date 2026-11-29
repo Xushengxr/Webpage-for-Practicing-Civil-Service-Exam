@@ -110,12 +110,28 @@ def get_etf_closes(ak, market_date: str) -> dict:
             df = fn(symbol=symbol, period='daily',
                     start_date=(pd.Timestamp(market_date)-pd.Timedelta(days=80)).strftime('%Y%m%d'),
                     end_date=(pd.Timestamp(market_date)+pd.Timedelta(days=1)).strftime('%Y%m%d'), adjust='')
+            raw = df.copy()
             df = normalize(df, 'etf')
             q = df.iloc[-1]
             if q['date'] != market_date:
                 raise ValueError(f'ETF日期 {q["date"]} 与指数最近共同收盘日 {market_date} 不一致')
             result[side] = {'symbol': symbol, 'date': str(q['date']),
                             'close': float(q['etf']), 'source': 'AKShare fund_etf_hist_em 不复权收盘价'}
+            try:
+                o = raw[['日期','最高','最低','收盘']].copy()
+                o.columns = ['date','high','low','close']
+                o['date'] = pd.to_datetime(o['date']).dt.strftime('%Y-%m-%d')
+                for col in ['high','low','close']:
+                    o[col] = pd.to_numeric(o[col], errors='coerce')
+                o = o.dropna().drop_duplicates('date').sort_values('date')
+                o = o[o.date <= market_date]
+                if len(o) < 15 or o.iloc[-1].date != market_date or (o.high < o.low).any() or (o.low <= 0).any() or (o.close < o.low).any() or (o.close > o.high).any():
+                    raise ValueError('OHLC 数据不足或异常')
+                prev = o.close.shift()
+                tr = pd.concat([o.high-o.low,(o.high-prev).abs(),(o.low-prev).abs()],axis=1).max(axis=1)
+                result[side]['atr14'] = float(tr.iloc[-14:].mean())
+            except Exception as exc:
+                print(f'ETF {symbol} ATR unavailable: {exc}')
         except Exception as exc:
             print(f'ETF {symbol} 收盘价不可用，将要求用户手动输入：{exc}')
             result[side] = None
