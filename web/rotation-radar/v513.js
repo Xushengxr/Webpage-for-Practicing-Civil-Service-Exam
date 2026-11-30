@@ -8,6 +8,14 @@ function showLogs(){document.getElementById('v513logs').textContent=logs.slice(-
 showLogs();
 function clearPlan(){orderText='';document.getElementById('v513orders').textContent='等待有效行情及账户核验';document.getElementById('v513copy').disabled=true;document.getElementById('v513log').disabled=true}
 
+
+const calc=document.createElement('section');calc.className='border border-slate-600 rounded-xl p-3 space-y-2';calc.innerHTML='<h3 class="font-bold">V5.13 ATR 独立计算器</h3><select id="acSide"><option>159915 创业板</option><option>515080 红利</option></select><select id="acMode"><option value="close">收盘确认</option><option value="live">盘中观察（未回测）</option></select><select id="acHeld"><option value="1">持股</option><option value="0">持币</option></select><div class="grid grid-cols-2 gap-2"><label>上次实际成交价<input id="acP" type="number" step="0.001" class="w-full"></label><label>ATR14<input id="acA" type="number" step="0.0001" class="w-full"></label><label>观察价格<input id="acC" type="number" step="0.001" class="w-full"></label></div><pre id="acResult" class="whitespace-pre-wrap"></pre><p class="text-xs text-amber-300">盘中模式使用上一完整交易日ATR，非原策略交易信号。须核对趋势护盾及轮动方向，不自动下单。</p>';root.append(calc);
+const ac=id=>document.getElementById(id);for(const x of calc.querySelectorAll('input,select'))x.className+=' bg-slate-950 text-white border border-slate-600 rounded p-2';
+const acKey='v513-independent-atr-v1';let acSaved={};try{acSaved=JSON.parse(localStorage.getItem(acKey)||'{}')}catch(e){}
+const acIds=['acSide','acMode','acHeld','acP','acA','acC'];for(const id of acIds)if(acSaved[id]!==undefined)ac(id).value=acSaved[id];
+function acRender(){const p=+ac('acP').value,a=+ac('acA').value,c=+ac('acC').value,h=ac('acHeld').value==='1',live=ac('acMode').value==='live';try{localStorage.setItem(acKey,JSON.stringify(Object.fromEntries(acIds.map(id=>[id,ac(id).value]))))}catch(e){}if(!(p>0&&a>0&&c>0)){ac('acResult').textContent='请输入实际成交价、ATR14和观察价格';return}const sp=p+3*a,bp=p-3*a,rp=p+a;const hit=h?c>=sp:c<=bp||c>=rp;ac('acResult').textContent=(h?'止盈价 '+sp.toFixed(4)+' 元；整厘参考 '+(Math.ceil(sp*1000-1e-9)/1000).toFixed(3):'低吸价 '+bp.toFixed(4)+' 元；追回价 '+rp.toFixed(4)+' 元')+'\n'+(hit?(live?'盘中触价观察：':'ATR条件满足：')+(h?'止盈':c<=bp?'低吸':'追回'):'尚未触发ATR条件')+'\n仅计算ATR，不代表完整交易指令。'}
+for(const id of acIds)ac(id).addEventListener('input',acRender);acRender();
+
 const el=id=>document.getElementById(id),key='rotation-v513-private-v1';let data=null, saved={};
 try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
 const fields=[['side','当前主导指数','select'],['core','核心账本总资产（元）'],['swing','波段账本总资产（元）'],['cq','核心ETF实际份额'],['sq','波段ETF实际份额'],['anchor','波段最近实际成交价'],['held','波段状态','select']];
