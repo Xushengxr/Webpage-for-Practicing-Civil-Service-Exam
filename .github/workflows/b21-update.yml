@@ -7,7 +7,8 @@ on:
   push:
     branches: [main]
     paths:
-      - 'scripts/b21/**'
+      - 'web/rotation-radar/b21/update_market.py'
+      - 'web/rotation-radar/b21/requirements.txt'
       - '.github/workflows/b21-update.yml'
 permissions:
   contents: write
@@ -30,16 +31,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python scripts/b21/publish.py
+          cache: pip
+          cache-dependency-path: web/rotation-radar/b21/requirements.txt
+      - run: pip install -r web/rotation-radar/b21/requirements.txt
+      - run: python web/rotation-radar/b21/update_market.py
       - run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add web/rotation-radar/b21/data/cloud-market.json \
-                  web/rotation-radar/b21/data/live-market-config.json \
-                  web/rotation-radar/b21/data/h-best-live-backtest.json \
-                  web/rotation-radar/b21/data/backtest-status.json
+          git add web/rotation-radar/b21/market-data.json
           if ! git diff --cached --quiet; then
-            git commit -m 'data: update B2.1-H snapshot and live backtest'
+            git commit -m 'data: update B2.1-H confirmed close'
             git pull --rebase origin main
             git push origin main
           fi
@@ -59,6 +60,5 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
-      - name: Deploy
+      - uses: actions/deploy-pages@v4
         id: deployment
-        uses: actions/deploy-pages@v4
