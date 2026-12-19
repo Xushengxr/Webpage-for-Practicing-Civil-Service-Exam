@@ -1,0 +1,60 @@
+/* Markdown Fenced-Block Style for Yield Calculator */
+.calc-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin: 14px 0;
+  padding: 13px 15px;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.calc-form label {
+  display: grid;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 12.5px;
+  flex: 1 1 180px;
+  max-width: 260px;
+}
+.calc-form input,
+.calc-form button {
+  font: inherit;
+  font-size: 13px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 7px 11px;
+}
+.calc-form input {
+  width: 100%;
+  background: var(--panel);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.calc-form input:focus {
+  outline: 2px solid var(--accent-border);
+  border-color: var(--accent);
+}
+.calc-form button {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  cursor: pointer;
+  font-weight: 600;
+  padding: 7px 16px;
+}
+.calc-form button:hover:not(:disabled) { background: var(--accent-hover); }
+.calc-form button:disabled { opacity: .5; cursor: wait; }
+
+.calc-explain {
+  margin-top: 14px;
+}
+.calc-explain p {
+  color: var(--ink-soft);
+  font-size: 13px;
+  margin: 6px 0;
+}
+#calcResults[hidden] { display: none; }
+#calcAnnual td, #calcAnnual th { white-space: nowrap; }
