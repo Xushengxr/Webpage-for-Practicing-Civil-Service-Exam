@@ -15,10 +15,10 @@
     ]
   },
   "latest": {
-    "date": "2026-11-30",
-    "growth": 2542.182,
-    "dividend": 5466.81,
-    "ratio": 0.465021
+    "date": "2026-12-31",
+    "growth": 2227.2,
+    "dividend": 5639.17,
+    "ratio": 0.394952
   },
   "current_state": {
     "direction": "dividend",
@@ -27,9 +27,9 @@
   },
   "forecast": {
     "is_confirmed": true,
-    "signal_month": "2026-11",
-    "ratio": 0.465021,
-    "expected_execution": "2026-12-01",
+    "signal_month": "2026-12",
+    "ratio": 0.394952,
+    "expected_execution": "2027-01-04",
     "kind": "hold",
     "side": "dividend",
     "new_tiers": 0,
@@ -40,16 +40,16 @@
     "active_cycle_side": null
   },
   "last_confirmed": {
-    "month": "2026-11",
-    "month_end_date": "2026-11-30",
-    "execution_date": "2026-12-01",
-    "ratio": 0.465021
+    "month": "2026-12",
+    "month_end_date": "2026-12-31",
+    "execution_date": "2027-01-04",
+    "ratio": 0.394952
   },
   "pending_confirmed": {
-    "month": "2026-11",
-    "month_end_date": "2026-11-30",
-    "execution_date": "2026-12-01",
-    "ratio": 0.465021
+    "month": "2026-12",
+    "month_end_date": "2026-12-31",
+    "execution_date": "2027-01-04",
+    "ratio": 0.394952
   },
   "events": [
     {
@@ -253,12 +253,6 @@
   ],
   "last_monthly_signals": [
     {
-      "month": "2025-04",
-      "month_end_date": "2025-04-30",
-      "execution_date": "2025-05-06",
-      "ratio": 0.364679
-    },
-    {
       "month": "2025-05",
       "month_end_date": "2025-05-30",
       "execution_date": "2025-06-03",
@@ -371,159 +365,27 @@
       "month_end_date": "2026-11-30",
       "execution_date": "2026-12-01",
       "ratio": 0.465021
+    },
+    {
+      "month": "2026-12",
+      "month_end_date": "2026-12-31",
+      "execution_date": "2027-01-04",
+      "ratio": 0.394952
     }
   ],
-  "confirmed_count": 198,
+  "confirmed_count": 199,
   "demo": false,
   "etf_closes": {
     "growth": null,
     "dividend": null
   },
-  "generated_at": "2026-12-01T10:23:06+08:00",
+  "generated_at": "2027-01-01T01:59:42+08:00",
   "price_sources": {
     "growth": "新浪深交所指数",
     "dividend": "中证指数公司官方历史"
   },
   "calendar_source": "exchange_calendars XSHG",
   "history": [
-    {
-      "date": "2025-11-05",
-      "growth": 3166.231,
-      "dividend": 5723.39,
-      "ratio": 0.553209
-    },
-    {
-      "date": "2025-11-06",
-      "growth": 3224.624,
-      "dividend": 5745.9,
-      "ratio": 0.561204
-    },
-    {
-      "date": "2025-11-07",
-      "growth": 3208.206,
-      "dividend": 5752.94,
-      "ratio": 0.557664
-    },
-    {
-      "date": "2025-11-10",
-      "growth": 3178.827,
-      "dividend": 5795.39,
-      "ratio": 0.54851
-    },
-    {
-      "date": "2025-11-11",
-      "growth": 3134.316,
-      "dividend": 5782.59,
-      "ratio": 0.542026
-    },
-    {
-      "date": "2025-11-12",
-      "growth": 3122.027,
-      "dividend": 5786.42,
-      "ratio": 0.539544
-    },
-    {
-      "date": "2025-11-13",
-      "growth": 3201.754,
-      "dividend": 5801.99,
-      "ratio": 0.551837
-    },
-    {
-      "date": "2025-11-14",
-      "growth": 3111.507,
-      "dividend": 5767.56,
-      "ratio": 0.539484
-    },
-    {
-      "date": "2025-11-17",
-      "growth": 3105.203,
-      "dividend": 5739.32,
-      "ratio": 0.54104
-    },
-    {
-      "date": "2025-11-18",
-      "growth": 3069.219,
-      "dividend": 5659.78,
-      "ratio": 0.542286
-    },
-    {
-      "date": "2025-11-19",
-      "growth": 3076.845,
-      "dividend": 5668.66,
-      "ratio": 0.542782
-    },
-    {
-      "date": "2025-11-20",
-      "growth": 3042.341,
-      "dividend": 5656.04,
-      "ratio": 0.537892
-    },
-    {
-      "date": "2025-11-21",
-      "growth": 2920.078,
-      "dividend": 5554.52,
-      "ratio": 0.525712
-    },
-    {
-      "date": "2025-11-24",
-      "growth": 2929.043,
-      "dividend": 5527.17,
-      "ratio": 0.529935
-    },
-    {
-      "date": "2025-11-25",
-      "growth": 2980.934,
-      "dividend": 5554.22,
-      "ratio": 0.536697
-    },
-    {
-      "date": "2025-11-26",
-      "growth": 3044.695,
-      "dividend": 5530.79,
-      "ratio": 0.550499
-    },
-    {
-      "date": "2025-11-27",
-      "growth": 3031.296,
-      "dividend": 5540.0,
-      "ratio": 0.547165
-    },
-    {
-      "date": "2025-11-28",
-      "growth": 3052.587,
-      "dividend": 5545.84,
-      "ratio": 0.550428
-    },
-    {
-      "date": "2025-12-01",
-      "growth": 3092.499,
-      "dividend": 5591.82,
-      "ratio": 0.55304
-    },
-    {
-      "date": "2025-12-02",
-      "growth": 3071.149,
-      "dividend": 5584.86,
-      "ratio": 0.549906
-    },
-    {
-      "date": "2025-12-03",
-      "growth": 3036.786,
-      "dividend": 5573.9,
-      "ratio": 0.544822
-    },
-    {
-      "date": "2025-12-04",
-      "growth": 3067.484,
-      "dividend": 5552.96,
-      "ratio": 0.552405
-    },
-    {
-      "date": "2025-12-05",
-      "growth": 3109.297,
-      "dividend": 5557.97,
-      "ratio": 0.55943
-    },
     {
       "date": "2025-12-08",
       "growth": 3190.269,
@@ -1945,6 +1807,144 @@
       "growth": 2542.182,
       "dividend": 5466.81,
       "ratio": 0.465021
+    },
+    {
+      "date": "2026-12-01",
+      "growth": 2469.092,
+      "dividend": 5494.0,
+      "ratio": 0.449416
+    },
+    {
+      "date": "2026-12-02",
+      "growth": 2484.3,
+      "dividend": 5465.5,
+      "ratio": 0.454542
+    },
+    {
+      "date": "2026-12-03",
+      "growth": 2464.506,
+      "dividend": 5457.49,
+      "ratio": 0.451582
+    },
+    {
+      "date": "2026-12-04",
+      "growth": 2354.088,
+      "dividend": 5432.61,
+      "ratio": 0.433325
+    },
+    {
+      "date": "2026-12-07",
+      "growth": 2301.073,
+      "dividend": 5499.92,
+      "ratio": 0.418383
+    },
+    {
+      "date": "2026-12-08",
+      "growth": 2335.843,
+      "dividend": 5531.3,
+      "ratio": 0.422295
+    },
+    {
+      "date": "2026-12-09",
+      "growth": 2304.291,
+      "dividend": 5507.42,
+      "ratio": 0.418398
+    },
+    {
+      "date": "2026-12-10",
+      "growth": 2339.309,
+      "dividend": 5518.56,
+      "ratio": 0.423898
+    },
+    {
+      "date": "2026-12-11",
+      "growth": 2316.958,
+      "dividend": 5512.22,
+      "ratio": 0.420331
+    },
+    {
+      "date": "2026-12-14",
+      "growth": 2322.641,
+      "dividend": 5591.2,
+      "ratio": 0.41541
+    },
+    {
+      "date": "2026-12-15",
+      "growth": 2329.159,
+      "dividend": 5606.22,
+      "ratio": 0.41546
+    },
+    {
+      "date": "2026-12-16",
+      "growth": 2359.213,
+      "dividend": 5575.57,
+      "ratio": 0.423134
+    },
+    {
+      "date": "2026-12-17",
+      "growth": 2366.471,
+      "dividend": 5533.97,
+      "ratio": 0.427626
+    },
+    {
+      "date": "2026-12-18",
+      "growth": 2338.389,
+      "dividend": 5565.11,
+      "ratio": 0.420187
+    },
+    {
+      "date": "2026-12-21",
+      "growth": 2365.32,
+      "dividend": 5528.6,
+      "ratio": 0.427833
+    },
+    {
+      "date": "2026-12-22",
+      "growth": 2284.842,
+      "dividend": 5564.41,
+      "ratio": 0.410617
+    },
+    {
+      "date": "2026-12-23",
+      "growth": 2227.326,
+      "dividend": 5593.15,
+      "ratio": 0.398224
+    },
+    {
+      "date": "2026-12-24",
+      "growth": 2238.043,
+      "dividend": 5561.79,
+      "ratio": 0.402396
+    },
+    {
+      "date": "2026-12-25",
+      "growth": 2189.334,
+      "dividend": 5581.91,
+      "ratio": 0.39222
+    },
+    {
+      "date": "2026-12-28",
+      "growth": 2194.403,
+      "dividend": 5600.04,
+      "ratio": 0.391855
+    },
+    {
+      "date": "2026-12-29",
+      "growth": 2199.484,
+      "dividend": 5597.65,
+      "ratio": 0.39293
+    },
+    {
+      "date": "2026-12-30",
+      "growth": 2195.336,
+      "dividend": 5667.06,
+      "ratio": 0.387385
+    },
+    {
+      "date": "2026-12-31",
+      "growth": 2227.2,
+      "dividend": 5639.17,
+      "ratio": 0.394952
     }
   ],
   "notes": "指数价格仅用于信号；ETF收盘价仅用于估值和数量预估。个人持仓仅保存于本地浏览器，不上传至GitHub；成交以券商回报为准。"
